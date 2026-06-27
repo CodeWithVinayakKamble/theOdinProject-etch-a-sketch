@@ -1,0 +1,362 @@
+:root {
+
+    /* ---- common-inline-size ---- */
+    --inline-900: 56.25rem;
+
+    /* ---- typo  ---- */
+    --body-ff: "Cabin Sketch", sans-serif;
+    --attribution-ff: "Poppins", sans-serif;
+
+    --body-fs: 1rem;
+
+    --red: rgb(255, 0, 0);
+    --the-odin-accent: rgb(255, 204, 0);
+    --white: rgb(255, 255, 255);
+
+
+    /* ---- background-colors ---- */
+    --header-footer-bg: rgb(69, 68, 68);
+    --black-bg: rgb(0, 0, 0);
+    --main-bg: rgb(41, 41, 40);
+    --canvas-bg: rgb(255, 255, 255);
+    --sketch-controls-bg: rgb(69, 68, 68);
+
+
+    /* ---- borders ---- */
+    --themed-border: 2px solid var(--red);
+    --canvas-inline-border: 1rem solid rgb(182, 174, 174);
+    --canvas-block-border: 1rem solid rgb(98, 96, 96);
+    --sketch-controls-block: 10px solid rgb(165, 164, 164);
+    --sketch-controls-inline: 10px solid rgb(0, 0, 0);
+    --sketch-control-btn-block-end: 6px solid var(--red);
+    --sketch-control-btn-active: 2px solid var(--red);
+    --canvas-sqaures: 1px solid rgba(0, 0, 0, 0.08);
+
+    /* ---- spacin-unit ---- */
+    --space-sm: 0.4rem;
+    --space-md: 0.5rem;
+    --space-lg: 0.6rem;
+    --space-xl: 0.8rem;
+    --space-base: 1rem;
+
+}
+
+
+/* 1. Reset box calculations for everything */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Reset margins for typography, page wrappers, and containers */
+body,
+h1,
+p,
+header,
+main,
+section,
+footer,
+a {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    outline: none;
+    text-decoration: none;
+    color: white;
+}
+
+.sketch-controls__btn:focus-visible,
+.sketch-controls__color-selector:focus-visible {
+    box-shadow: 0 0 15px 3px var(--the-odin-accent);
+}
+
+/* 3. Base page configuration */
+body {
+    min-block-size: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: var(--body-ff);
+    font-size: var(--body-fs);
+
+    line-height: 1.5;
+}
+
+button,
+input[type="color"] {
+    padding: 0;
+    margin: 0;
+
+    font: inherit;
+    color: inherit;
+
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ---- Header ---- */
+
+.sketch-header {
+    display: none;
+    background-color: var(--header-footer-bg);
+    padding-block: var(--space-sm);
+}
+
+.sketch-header__title {
+    inline-size: 100%;
+    max-inline-size: var(--inline-900);
+    margin-inline: auto;
+    padding-block: var(--space-lg);
+
+    font-size: 2rem;
+    color: var(--red);
+    font-weight: 800;
+    text-align: center;
+
+    background-color: var(--black-bg);
+    border-radius: var(--space-base);
+    border: var(--themed-border);
+}
+
+#grid-size-counter {
+    font-size: 1.25rem;
+    color: var(--the-odin-accent);
+    margin-inline-start: var(--space-md);
+}
+
+
+/* ---- Main ---- */
+
+main {
+    background-color: var(--main-bg);
+    display: none;
+    padding-block: var(--space-base);
+}
+
+/* ---- canvas area settings ---- */
+
+.sketch-container {
+    inline-size: 100%;
+    max-inline-size: var(--inline-900);
+    block-size: auto;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    justify-content: center;
+}
+
+.sketch-canvas {
+    display: grid;
+
+    inline-size: 34.375rem;
+    block-size: 34.375rem;
+    max-inline-size: 100%;
+    margin: auto;
+    background-color: var(--canvas-bg);
+    border-inline: var(--canvas-inline-border);
+    border-block: var(--canvas-block-border);
+}
+
+/* canvas - squares */
+.grid-cell {
+    border: var(--canvas-sqaures);
+}
+
+/* ---- canvas controls ---- */
+
+.sketch-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: var(--space-base);
+
+    border-block: var(--sketch-controls-block);
+    border-inline: var(--sketch-controls-inline);
+
+    background-color: var(--sketch-controls-bg);
+}
+
+.sketch-controls__color-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.sketch-controls__input-label,
+.sketch-controls__btn {
+    padding: var(--space-xl);
+    color: var(--red);
+    font-size: 1rem;
+    font-weight: 600;
+
+    border-radius: 1rem;
+    background-color: var(--black-bg);
+    border: var(--themed-border);
+}
+
+.sketch-controls__color-selector {
+    appearance: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+/* ---- Why this ?? ----> User-Agent Shadow DOM. */
+
+.sketch-controls__color-selector::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.sketch-controls__color-selector::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.sketch-controls__btn {
+    border-end-start-radius: 5px;
+    border-end-end-radius: 5px;
+    border-block-end: var(--sketch-control-btn-block-end);
+
+
+    transition: transform 0.2s ease, color 0.2s ease
+}
+
+.sketch-controls__btn.active {
+    color: var(--white);
+    border-color: var(--white);
+    border-block-end: 2px solid var(--white);
+
+    transform: translateY(4px);
+
+    margin-block-end: 4px;
+
+}
+
+.sketch-controls__btn:hover {
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.sketch-controls__btn:active {
+    border-block-end: var(--sketch-control-btn-active);
+    transform: scale(1.1) translateY(4px);
+    margin-block-end: 4px;
+}
+
+
+/* ---- Footer ---- */
+
+.attribution {
+
+    font-family: var(--attribution-ff);
+    font-size: 1rem;
+
+    background-color: var(--header-footer-bg)
+}
+
+.attribution-container {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--inline-900);
+    margin-inline: auto;
+    padding-block: var(--space-sm);
+
+}
+
+.attribution__copyright {
+    color: var(--the-odin-accent);
+}
+
+.attribution__author {
+    padding-block: var(--space-lg);
+    padding-inline: var(--space-base);
+
+    color: var(--red);
+    background-color: var(--black-bg);
+    border-radius: 1rem;
+}
+
+.attribution__author-profile {
+    margin-inline-start: var(--space-md);
+}
+
+.attribution__author-profile-icon i {
+    font-size: 1.2rem;
+    transition: transform 0.5s ease;
+}
+
+.attribution__author-profile-icon i:hover {
+    transform: rotate(360deg) scale(1.5);
+}
+
+
+.random {
+    color: rgb(255, 255, 255);
+}
+
+
+/* Blocker - Modal Setting */
+.blocker-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--main-bg);
+    color: var(--white);
+    font-family: var(--body-ff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-base);
+    text-align: center;
+}
+
+.blocker-modal__content {
+    max-inline-size: 500px;
+    border: var(--themed-border);
+    background-color: var(--black-bg);
+    padding: var(--space-base);
+    border-radius: 1rem;
+}
+
+.blocker-modal__title {
+    color: var(--red);
+    margin-block-end: var(--space-md);
+    font-size: 1.5rem;
+}
+
+.blocker-modal__text {
+    font-family: var(--attribution-ff);
+    font-size: 1rem;
+}
+
+
+@media screen and (min-width:1024px) {
+    .blocker-modal {
+        display: none;
+    }
+
+    .sketch-header {
+        display: block;
+    }
+
+    main {
+        display: flex;
+    }
+
+    .attribution-container {
+        display: flex;
+    }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Odin Project | Etch-a-Sketch</title>
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ff -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Script -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="sketch-header">
+        <h1 class="sketch-header__title">
+            Etch-a-Sketch
+            <span id="grid-size-counter">(0 X 0)</span>
+        </h1>
+    </header>
+
+    <!-- Main -->
+    <main class="sketch-main">
+
+        <div class="sketch-container">
+
+            <div id="sketch-canvas" class="sketch-canvas" aria-label="The Canvas Area"></div>
+
+            <section aria-label="Canvas controls" class="sketch-controls">
+                <div class="sketch-controls__color-container">
+                    <label class="sketch-controls__input-label" for="pen-color">Pick Color</label>
+                    <input id="pen-color" class="sketch-controls__color-selector" type="color">
+                </div>
+                <button id="rainbow" type="button" class="sketch-controls__btn">Random rgb</button>
+                <button id="darkening" type="button" class="sketch-controls__btn">Shading Mode</button>
+                <button id="input-squares" type="button" class="sketch-controls__btn">Change Grid</button>
+                <button id="eraser" type="button" class="sketch-controls__btn">Eraser</button>
+                <button id="clear-grid" type="button" class="sketch-controls__btn">Clear Grid</button>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="attribution">
+        <div class="attribution-container">
+            <small class="attribution__copyright">Copyright &copy; The Odin Project 2026</small>
+            <p class="attribution__author">
+                Designed and Developed By Vinayak Kamble
+                <span class="attribution__author-profile">
+                    <a class="attribution__author-profile-icon" href="https://github.com/CodeWithVinayakKamble"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </span>
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- Blocker-modal -->
+    <div class="blocker-modal" role="alert" aria-live="assertive">
+        <div class="blocker-modal__content">
+            <h2 class="blocker-modal__title">Screen Size Not Supported</h2>
+            <p class="blocker-modal__text">
+                This application is designed for laptop and desktop screens.Please switch to a
+                larger screen (minimum width of 1024px) to draw.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
